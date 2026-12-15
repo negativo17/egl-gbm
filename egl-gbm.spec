@@ -1,13 +1,13 @@
 Name:           egl-gbm
 Epoch:          2
 Version:        1.1.4
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Nvidia egl gbm libary
 License:        MIT
 URL:            https://github.com/NVIDIA/%{name}
 
 Source0:        %url/archive/%{version}/%{name}-%{version}.tar.gz
-Patch0:         https://patch-diff.githubusercontent.com/raw/NVIDIA/egl-gbm/pull/15.patch
+Patch0:         %{name}-version.patch
 
 BuildRequires:  gcc
 BuildRequires:  meson
@@ -37,6 +37,9 @@ rm %{buildroot}%{_libdir}/libnvidia-egl-gbm.so
 %{_datadir}/egl/egl_external_platform.d/15_nvidia_gbm.json
 
 %changelog
+* Tue Dec 15 2026 Simone Caronni <negativo17@gmail.com> - 2:1.1.4-3
+- Rebase patch as upstream has changed.
+
 * Tue Sep 08 2026 Simone Caronni <negativo17@gmail.com> - 2:1.1.4-2
 - Fix shared library version.
 
